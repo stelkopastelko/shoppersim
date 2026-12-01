@@ -297,7 +297,10 @@ end
 
 -- ПРОЗОРЕЦ С ЧАКАЩИ ДОСТАВКИ
 function delivery.drawPendingWindow()
-
+   -- Hide pending deliveries during NPC dialogue
+   if npc and npc.interacted then
+    return
+    end
     -- Фон
     love.graphics.setColor(
         185 / 255,

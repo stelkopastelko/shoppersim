@@ -115,7 +115,7 @@ function love.load()
         "stream"
     )
 
-    shopMusic:setVolume(0.05)
+    shopMusic:setVolume(0.02)
     shopMusic:setLooping(true)
     shopMusic:play()
 end
@@ -255,9 +255,24 @@ delivery.drawDroppedBoxes()
     end
 
 
-    -- Играч
-    player.draw()
+  if map.current == "assets/maps/shopmap.lua"
+    and not npc.tutorialFinished then
 
+    local px, py = player.collider:getPosition()
+
+    if py < npc.y then
+        -- Играчът е зад търговеца
+        player.draw()
+        npc.draw()
+    else
+        -- Играчът е пред търговеца
+        npc.draw()
+        player.draw()
+    end
+
+else
+    player.draw()
+end
 
     -- Рисува носения кашон
     if delivery.carriedBox then
@@ -315,13 +330,11 @@ delivery.drawDroppedBoxes()
 
 
     -- NPC и клиенти
-    -- npc.draw()
     -- customer.draw()
 
-
     -- Показва колизиите за тестване
-    world:draw()
-
+    --world:draw()
+ 
 
     -- Надпис за влизане в склада
     if map.current == "assets/maps/shopmap.lua"
@@ -341,6 +354,8 @@ delivery.drawDroppedBoxes()
         )
     end
 
+     -- Dialogue UI above the game
+     npc.drawDialogue()
 
     -- Надпис за връщане в магазина
     if map.current == "assets/maps/storagemap.lua"

@@ -47,7 +47,7 @@ function shelves.load()
                 quantity = 0
             })
         end
-    end
+    end 
 
 
     -- Създава изображения за отделните продукти
